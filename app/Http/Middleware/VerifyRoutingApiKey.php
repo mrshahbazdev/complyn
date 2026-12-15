@@ -12,7 +12,11 @@ class VerifyRoutingApiKey
     {
         $expected = (string) config('services.routing_api.key', '');
         if ($expected === '') {
-            return $next($request);
+            if (app()->environment(['local', 'testing'])) {
+                return $next($request);
+            }
+
+            return response()->json(['error' => 'Unauthorized: ROUTING_API_KEY is not configured.'], 401);
         }
 
         $provided = (string) ($request->header('X-API-Key') ?: $request->bearerToken() ?: '');
