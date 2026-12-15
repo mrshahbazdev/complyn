@@ -96,6 +96,9 @@ class RoutingPdfService
 
         foreach ($route['steps'] as $step) {
             $type = $step['type'] ?? 'job';
+            if ($type === 'end' && ! $roundTrip) {
+                continue;
+            }
             $loc = $step['location'] ?? [0, 0];
             $coords[] = $loc[0].','.$loc[1];
 
@@ -173,9 +176,63 @@ class RoutingPdfService
     }
 
     /**
+     * Point-to-point or multi-waypoint driving route via OSRM.
+     *
+     * @param  array<int,array{lat:float,lng:float}>  $waypoints
+     */
+    public function route(array $waypoints, bool $includeGeometry = true): array
+    {
+        $coords = array_map(fn (array $w) => ((float) $w['lng']).','.((float) $w['lat']), $waypoints);
+        $query = $includeGeometry
+            ? ['overview' => 'full', 'geometries' => 'geojson']
+            : ['overview' => 'false'];
+
+        $res = Http::timeout(20)->get($this->osrmUrl().'/route/v1/driving/'.implode(';', $coords), $query);
+        if (! $res->successful() || $res->json('code') !== 'Ok') {
+            throw new RuntimeException('OSRM route error: '.$res->body());
+        }
+
+        $r = $res->json('routes.0');
+        $legs = array_map(fn (array $leg) => [
+            'distance_km' => round(((float) ($leg['distance'] ?? 0)) / 1000, 1),
+            'duration_min' => (int) round(((float) ($leg['duration'] ?? 0)) / 60),
+        ], $r['legs'] ?? []);
+
+        return [
+            'distance_km' => round(((float) ($r['distance'] ?? 0)) / 1000, 1),
+            'duration_min' => (int) round(((float) ($r['duration'] ?? 0)) / 60),
+            'legs' => $legs,
+            'geometry' => $includeGeometry ? ($r['geometry'] ?? null) : null,
+        ];
+    }
+
+    /**
+     * Distance & duration matrix via OSRM table service.
+     *
+     * @param  array<int,array{lat:float,lng:float}>  $locations
+     */
+    public function matrix(array $locations): array
+    {
+        $coords = array_map(fn (array $l) => ((float) $l['lng']).','.((float) $l['lat']), $locations);
+        $res = Http::timeout(20)->get(
+            $this->osrmUrl().'/table/v1/driving/'.implode(';', $coords),
+            ['annotations' => 'duration,distance']
+        );
+
+        if (! $res->successful() || $res->json('code') !== 'Ok') {
+            throw new RuntimeException('OSRM matrix error: '.$res->body());
+        }
+
+        return [
+            'durations_sec' => $res->json('durations', []),
+            'distances_m' => $res->json('distances', []),
+        ];
+    }
+
+    /**
      * Render HTML to PDF using Gotenberg Chromium endpoint.
      */
-    public function renderPdf(string $html): string
+    public function renderPdf(string $html, bool $landscape = false): string
     {
         $res = Http::timeout(30)
             ->attach('files', $html, 'index.html')
@@ -186,6 +243,7 @@ class RoutingPdfService
                 'marginBottom' => '0.5',
                 'marginLeft' => '0.5',
                 'marginRight' => '0.5',
+                'landscape' => $landscape ? 'true' : 'false',
                 'printBackground' => 'true',
             ]);
 

@@ -47,4 +47,8 @@ return [
         'url' => rtrim((string) env('GOTENBERG_URL', 'http://127.0.0.1:3001'), '/'),
     ],
 
+    'routing_api' => [
+        'key' => env('ROUTING_API_KEY', ''),
+    ],
+
 ];
