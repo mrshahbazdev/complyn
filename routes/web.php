@@ -11,8 +11,8 @@ Route::get('/', function () {
 Route::prefix('demo')->name('demo.routing.')->group(function () {
     Route::get('/', [RoutingDemoController::class, 'index'])->name('index');
     Route::get('/health', [RoutingDemoController::class, 'health'])->name('health');
-    Route::post('/optimize', [RoutingDemoController::class, 'optimize'])->middleware('throttle:30,1')->name('optimize');
-    Route::post('/pdf', [RoutingDemoController::class, 'pdf'])->middleware('throttle:15,1')->name('pdf');
+    Route::post('/optimize', [RoutingDemoController::class, 'optimize'])->middleware('throttle:30,1,demo_optimize')->name('optimize');
+    Route::post('/pdf', [RoutingDemoController::class, 'pdf'])->middleware('throttle:15,1,demo_pdf')->name('pdf');
 });
 
 Route::get('/dashboard', function () {
@@ -31,5 +31,6 @@ Route::get('/lang/{locale}', function (string $locale) {
     if (in_array($locale, ['de', 'en'], true)) {
         session(['locale' => $locale]);
     }
+
     return redirect()->back();
 })->name('lang.switch');
