@@ -129,7 +129,7 @@
             </div>
 
             <label class="rd-check">
-                <input type="checkbox" x-model="roundTrip">
+                <input type="checkbox" x-model="roundTrip" @change="dirty = true">
                 <span>{{ __('Rückfahrt zum Start-Standort einplanen') }}</span>
             </label>
 
@@ -137,7 +137,7 @@
                 <button type="button" class="btn btn-brand" @click="optimize()" :disabled="loading">
                     <span x-text="loading ? '{{ __('Optimiere…') }}' : '{{ __('Tour optimieren') }}'"></span>
                 </button>
-                <button type="button" class="btn btn-dark" @click="exportPdf()" :disabled="exporting || !result">
+                <button type="button" class="btn btn-dark" @click="exportPdf()" :disabled="exporting || !result || dirty">
                     <span x-text="exporting ? '{{ __('Erstelle PDF…') }}' : '{{ __('PDF exportieren') }}'"></span>
                 </button>
             </div>
@@ -232,6 +232,7 @@ function complynRoutingDemo() {
         stops: JSON.parse(JSON.stringify(presets.south.stops)),
         selectedCityIdx: '',
         roundTrip: true,
+        dirty: false,
         loading: false,
         exporting: false,
         error: '',
@@ -279,11 +280,13 @@ function complynRoutingDemo() {
                 service_minutes: 45,
             });
             this.selectedCityIdx = '';
+            this.dirty = true;
         },
 
         removeStop(idx) {
             if (this.stops.length <= 1) return;
             this.stops.splice(idx, 1);
+            this.dirty = true;
         },
 
         formatMinutes(mins) {
@@ -326,6 +329,7 @@ function complynRoutingDemo() {
                     return;
                 }
                 this.result = json;
+                this.dirty = false;
                 this.renderMap();
             } catch (e) {
                 this.error = e.message || 'Network error';
