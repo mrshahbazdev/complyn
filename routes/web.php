@@ -11,8 +11,8 @@ Route::get('/', function () {
 Route::prefix('demo')->name('demo.routing.')->group(function () {
     Route::get('/', [RoutingDemoController::class, 'index'])->name('index');
     Route::get('/health', [RoutingDemoController::class, 'health'])->name('health');
-    Route::post('/optimize', [RoutingDemoController::class, 'optimize'])->name('optimize');
-    Route::post('/pdf', [RoutingDemoController::class, 'pdf'])->name('pdf');
+    Route::post('/optimize', [RoutingDemoController::class, 'optimize'])->middleware('throttle:30,1')->name('optimize');
+    Route::post('/pdf', [RoutingDemoController::class, 'pdf'])->middleware('throttle:15,1')->name('pdf');
 });
 
 Route::get('/dashboard', function () {

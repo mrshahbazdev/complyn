@@ -112,7 +112,14 @@ class RoutingDemoController extends Controller
         $data = $request->validate([
             'title' => ['nullable', 'string', 'max:160'],
             'summary' => ['required', 'array'],
-            'steps' => ['required', 'array', 'min:2'],
+            'steps' => ['required', 'array', 'min:2', 'max:30'],
+            'steps.*.type' => ['nullable', 'string', 'max:20'],
+            'steps.*.name' => ['nullable', 'string', 'max:120'],
+            'steps.*.city' => ['nullable', 'string', 'max:80'],
+            'steps.*.audit_type' => ['nullable', 'string', 'max:120'],
+            'steps.*.leg_distance_km' => ['nullable', 'numeric'],
+            'steps.*.leg_duration_min' => ['nullable', 'integer'],
+            'steps.*.service_seconds' => ['nullable', 'integer'],
         ]);
 
         $html = view('demo.tour-pdf', [
