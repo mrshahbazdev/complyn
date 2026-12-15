@@ -76,7 +76,6 @@ class RoutingApiTest extends TestCase
             ->assertHeader('Content-Type', 'application/pdf');
 
         $this->postJson('/api/v1/pdf/tour', [
-            'title' => 'API Tour',
             'summary' => $opt['summary'],
             'steps' => $opt['steps'],
         ])->assertOk()

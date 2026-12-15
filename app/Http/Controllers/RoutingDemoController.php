@@ -123,7 +123,7 @@ class RoutingDemoController extends Controller
         ]);
 
         $html = view('demo.tour-pdf', [
-            'title' => $data['title'] ?: __('Audit-Tourenprotokoll'),
+            'title' => ($data['title'] ?? '') ?: __('Audit-Tourenprotokoll'),
             'summary' => $data['summary'],
             'steps' => $data['steps'],
             'generatedAt' => now()->format('d.m.Y H:i'),
