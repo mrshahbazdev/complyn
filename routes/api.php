@@ -8,11 +8,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware(VerifyRoutingApiKey::class)->name('api.v1.')->group(function () {
     Route::get('health', [RoutingApiController::class, 'health'])->name('health');
-    Route::post('route', [RoutingApiController::class, 'route'])->name('route');
-    Route::post('matrix', [RoutingApiController::class, 'matrix'])->name('matrix');
-    Route::post('optimize', [RoutingApiController::class, 'optimize'])->name('optimize');
-    Route::post('pdf/html', [RoutingApiController::class, 'pdfFromHtml'])->name('pdf.html');
-    Route::post('pdf/tour', [RoutingApiController::class, 'pdfFromTour'])->name('pdf.tour');
+    Route::post('route', [RoutingApiController::class, 'route'])->middleware('throttle:30,1')->name('route');
+    Route::post('matrix', [RoutingApiController::class, 'matrix'])->middleware('throttle:30,1')->name('matrix');
+    Route::post('optimize', [RoutingApiController::class, 'optimize'])->middleware('throttle:30,1')->name('optimize');
+    Route::post('pdf/html', [RoutingApiController::class, 'pdfFromHtml'])->middleware('throttle:15,1')->name('pdf.html');
+    Route::post('pdf/tour', [RoutingApiController::class, 'pdfFromTour'])->middleware('throttle:15,1')->name('pdf.tour');
 });
 
 /*
