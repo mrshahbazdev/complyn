@@ -28,6 +28,11 @@
                 <div class="kpi-val">L</div>
                 <div class="kpi-foot"><span class="kpi-sub">{{ __('Wissen, Vorlagen und Artikel') }}</span></div>
             </a>
+            <a href="{{ route('demo.routing.index') }}" class="card kpi" style="--acc: #0f172a; text-decoration:none;">
+                <div class="kpi-top"><span class="kpi-label">{{ __('Routen- & PDF-Demo') }}</span></div>
+                <div class="kpi-val">R</div>
+                <div class="kpi-foot"><span class="kpi-sub">{{ __('OSRM + VROOM Tourenoptimierung & Gotenberg PDF') }}</span></div>
+            </a>
         </div>
     </div>
 </x-app-layout>

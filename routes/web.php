@@ -1,10 +1,18 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoutingDemoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::prefix('demo')->name('demo.routing.')->group(function () {
+    Route::get('/', [RoutingDemoController::class, 'index'])->name('index');
+    Route::get('/health', [RoutingDemoController::class, 'health'])->name('health');
+    Route::post('/optimize', [RoutingDemoController::class, 'optimize'])->name('optimize');
+    Route::post('/pdf', [RoutingDemoController::class, 'pdf'])->name('pdf');
 });
 
 Route::get('/dashboard', function () {

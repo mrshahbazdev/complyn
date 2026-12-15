@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    'osrm' => [
+        'url' => rtrim((string) env('OSRM_URL', 'http://127.0.0.1:5000'), '/'),
+    ],
+
+    'vroom' => [
+        'url' => rtrim((string) env('VROOM_URL', 'http://127.0.0.1:3000'), '/'),
+    ],
+
+    'gotenberg' => [
+        'url' => rtrim((string) env('GOTENBERG_URL', 'http://127.0.0.1:3001'), '/'),
+    ],
+
 ];
