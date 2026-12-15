@@ -38,24 +38,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>COMPLYN — {{ __('Routen- & PDF-Demo') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/uikit.css') }}">
+    <link rel="stylesheet" href="/css/uikit.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
     <div style="min-height:100vh;display:flex;flex-direction:column;background:var(--slate-100);">
         <header class="topbar">
             <div class="topbar-inner" style="max-width:1360px;margin:0 auto;width:100%;">
-                <a href="{{ url('/') }}" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
                     <span class="logo-mark">C</span>
                     <span style="font-weight:800;letter-spacing:.16em;font-size:13px;color:var(--slate-950);">COMPLYN</span>
                     <span class="pro-badge" style="color:var(--brand-700);background:#fef3c7;border-color:#f59e0b;">DEMO</span>
                 </a>
                 <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
                     <div style="display:inline-flex;border:1px solid var(--slate-200);border-radius:10px;overflow:hidden;background:#fff;">
-                        <a href="{{ route('lang.switch', 'de') }}" style="padding:6px 10px;font-size:12px;font-weight:700;{{ $locale === 'de' ? 'background:#f59e0b;color:#020617;' : 'color:#64748b;' }}">DE</a>
-                        <a href="{{ route('lang.switch', 'en') }}" style="padding:6px 10px;font-size:12px;font-weight:700;{{ $locale === 'en' ? 'background:#f59e0b;color:#020617;' : 'color:#64748b;' }}">EN</a>
+                        <a href="/lang/de" style="padding:6px 10px;font-size:12px;font-weight:700;{{ $locale === 'de' ? 'background:#f59e0b;color:#020617;' : 'color:#64748b;' }}">DE</a>
+                        <a href="/lang/en" style="padding:6px 10px;font-size:12px;font-weight:700;{{ $locale === 'en' ? 'background:#f59e0b;color:#020617;' : 'color:#64748b;' }}">EN</a>
                     </div>
-                    <a href="{{ route('login') }}" class="btn btn-dark" style="padding:8px 14px;font-size:13px;">{{ __('Anmelden') }}</a>
+                    <a href="/login" class="btn btn-dark" style="padding:8px 14px;font-size:13px;">{{ __('Anmelden') }}</a>
                 </div>
             </div>
         </header>

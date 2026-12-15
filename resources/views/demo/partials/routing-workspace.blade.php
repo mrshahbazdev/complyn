@@ -250,9 +250,9 @@ function complynRoutingDemo() {
         initMap() {
             if (this.map || typeof L === 'undefined') return;
             this.map = L.map('complynRouteMap', { scrollWheelZoom: true }).setView([50.8, 10.2], 6);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                maxZoom: 18,
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 19,
             }).addTo(this.map);
             this.routeLayer = L.layerGroup().addTo(this.map);
             this.markersLayer = L.layerGroup().addTo(this.map);
@@ -296,7 +296,7 @@ function complynRoutingDemo() {
         async refreshHealth() {
             this.checkingHealth = true;
             try {
-                const res = await fetch('{{ route('demo.routing.health') }}', { headers: { Accept: 'application/json' } });
+                const res = await fetch('/demo/health', { headers: { Accept: 'application/json' } });
                 if (res.ok) this.health = await res.json();
             } finally {
                 this.checkingHealth = false;
@@ -307,7 +307,7 @@ function complynRoutingDemo() {
             this.loading = true;
             this.error = '';
             try {
-                const res = await fetch('{{ route('demo.routing.optimize') }}', {
+                const res = await fetch('/demo/optimize', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -377,7 +377,7 @@ function complynRoutingDemo() {
             try {
                 const p = this.presets[this.activePreset];
                 const title = p ? (this.locale === 'en' ? p.label_en : p.label_de) : 'COMPLYN Audit Tour';
-                const res = await fetch('{{ route('demo.routing.pdf') }}', {
+                const res = await fetch('/demo/pdf', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
